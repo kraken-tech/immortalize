@@ -1,5 +1,9 @@
 Makes all small object python memory pools unavailable for writing to reduce COW events
 
+
+Usage: `immortalize.seal_pages()`
+
+
 Best used in conduction with gc.freeze() and immortalization(of python object headers)
 
 e.g
