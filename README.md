@@ -3,6 +3,9 @@ Makes all small object python memory pools unavailable for writing to reduce COW
 
 Usage: `immortalize.seal_pages()`
 
+despite the name of the repo, it does not currently include any immortalization functionality
+and currently houses just seal_pages()
+
 
 Best used in conduction with gc.freeze() and immortalization(of python object headers)
 
