@@ -7,8 +7,8 @@ Best used in conduction with gc.freeze() and immortalization(of python object he
 
 e.g
 
-process starts
-loads app
+0. process starts
+1. loads python code objects
 
 before forking:
 
