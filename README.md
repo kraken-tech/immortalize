@@ -9,10 +9,10 @@ e.g
 
 before forking:
 
-1. gc.collect()
-2. gc.freeze()
-3. (not available in this repo currently but you want to immortalize all python object gc headers and ref count headers)
-4. immortalize.seal_pages()
+  2. gc.collect()
+  3. gc.freeze()
+  4. (not available in this repo currently but you want to immortalize all python object gc headers and ref count headers)
+  5. immortalize.seal_pages()
 
 fork()
 
