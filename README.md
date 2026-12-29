@@ -7,9 +7,13 @@ e.g
 process starts
 loads app
 
-before forking, run
+before forking:
 
-gc.collect()
-gc.freeze()
-(not available in this repo currently but you want to immortalize all python object gc headers and ref count headers)
-immortalize.seal_pages()
+1. gc.collect()
+2. gc.freeze()
+3. (not available in this repo currently but you want to immortalize all python object gc headers and ref count headers)
+4. immortalize.seal_pages()
+
+fork()
+
+child processes will not be able to access the small object page pools the parent process made
