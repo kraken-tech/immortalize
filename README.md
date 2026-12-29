@@ -7,7 +7,7 @@ despite the name of the repo, it does not currently include any immortalization 
 and currently houses just seal_pages()
 
 
-Best used in conduction with gc.freeze() and immortalization(of python object headers)
+Best used in conduction with gc.freeze() and immortalization
 
 e.g
 
