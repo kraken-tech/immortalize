@@ -6,7 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "immortalize"
 version = "0.1.0"
 description = "Keep forked workers from writing to memory they share with their parent"
+readme = "README.md"
 requires-python = ">=3.13,<3.16"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+
+[project.urls]
+repository = "https://github.com/kraken-tech/immortalize"
 
 [project.optional-dependencies]
 dev = ["mypy", "pytest", "ruff"]
