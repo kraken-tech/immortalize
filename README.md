@@ -16,4 +16,4 @@ before forking:
 
 fork()
 
-child processes will not be able to access the small object page pools the parent process made
+child processes will now not be able to access the small object page pools the parent process made
