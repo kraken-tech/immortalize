@@ -16,11 +16,11 @@ e.g
 
 before forking:
 
-  2. gc.collect()
+  2. gc.didable() & gc.collect()
   3. gc.freeze()
   4. (not available in this repo currently but you want to immortalize all python object gc headers and ref count headers)
   5. immortalize.seal_pages()
 
-fork()
+fork() then turn gc back on(gc.enable())
 
 child processes will now not be able to access the small object page pools the parent process made
