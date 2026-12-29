@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "immortalize"
+version = "0.1.0"
+description = "Keep forked workers from writing to memory they share with their parent"
+requires-python = ">=3.13,<3.16"
+
+[project.optional-dependencies]
+dev = ["mypy", "pytest", "ruff"]
+
+[tool.setuptools]
+packages = ["immortalize"]
+package-dir = { "" = "src" }
+ext-modules = [
+    { name = "immortalize._pools", sources = ["src/immortalize/_pools.c"] },
+]
+
+[tool.setuptools.package-data]
+immortalize = ["py.typed", "*.pyi"]
+
+[tool.ruff]
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.mypy]
+files = ["src", "tests"]
+mypy_path = "src"
+strict = true
+
+[tool.pytest.ini_options]
+filterwarnings = "error"
+testpaths = ["tests"]
