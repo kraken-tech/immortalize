@@ -1,13 +1,17 @@
 [This repo and the documentation is still a work in progress]
 
-Makes all small object python memory pools unavailable for writing to reduce COW events
+There are 3 things needed to reduce COW events in python
+
+- immortalizing all python objects in the master process space (specifically, making the cpython python object refcount headers unwritiable)
+- freezing all garbage collection for objects in the master space (making gc header unwriteable)
+- and making all the small object memory pools cpython allocates in the master process, unwritable
+
+
+Despite the name of the repo, it does not currently include any immortalization functionality
+and currently houses just seal_pages(). It makes all small object python memory pools unavailable for writing to reduce COW events
 
 
 Usage: `immortalize.seal_pages()`
-
-despite the name of the repo, it does not currently include any immortalization functionality
-and currently houses just seal_pages()
-
 
 Best used in conduction with gc.freeze() and immortalization
 
