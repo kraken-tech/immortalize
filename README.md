@@ -1,3 +1,5 @@
+[This repo and the documentation is still a work in progress]
+
 Makes all small object python memory pools unavailable for writing to reduce COW events
 
 
