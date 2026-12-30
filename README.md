@@ -29,4 +29,6 @@ before forking:
 
 fork() then turn gc back on(gc.enable())
 
-child processes will now not be able to access the small object page pools the parent process made
+child processes will now not be able to access the small object page pools the parent process made. The python small object allocator allocated 4 pages before per page pool size, by not allowing the child process to touch these pages, it won't touch pages where master python objects reside
+
+this means, there will be some holes in memory in the master pool space. however this is much smaller than the triggering of thousands of COW events child processes would trigger (where a whole 4kib is copied in linux even if a new python object only needed something like 100 bytes, for example)
